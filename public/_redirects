@@ -1,0 +1,7 @@
+# Dot MapMaker — proxy to standalone Netlify site
+/dot-map-maker/  https://dot-map-maker.netlify.app/  200!
+/dot-map-maker/*  https://dot-map-maker.netlify.app/:splat  200!
+/dot-map-maker  /dot-map-maker/  301!
+
+# Portfolio SPA (must be last)
+/*  /index.html  200

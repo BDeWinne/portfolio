@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Dot MapMaker — proxy to standalone Netlify site
+[[redirects]]
+  from = "/dot-map-maker/"
+  to = "https://dot-map-maker.netlify.app/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/dot-map-maker/*"
+  to = "https://dot-map-maker.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/dot-map-maker"
+  to = "/dot-map-maker/"
+  status = 301
+
+# Portfolio SPA fallback (must be last)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

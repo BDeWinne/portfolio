@@ -7,7 +7,11 @@ const itemVariants = {
   visible: (i: number) => ({
     opacity: 1,
     x: 0,
-    transition: { duration: 0.5, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] as const },
+    transition: {
+      duration: 0.5,
+      delay: i * 0.12,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
   }),
 }
 
@@ -16,7 +20,7 @@ export default function Experience() {
     <Section
       id="experience"
       title="Experience"
-      subtitle="Professional journey in game development and frontend engineering."
+      subtitle="Versatile game developer with a strong focus on iGaming and HTML5 casino games — demos live in Projects."
       className="border-t border-white/5"
     >
       <ol className="relative space-y-0">
@@ -46,11 +50,8 @@ export default function Experience() {
                   <h3 className="text-lg font-semibold text-text-primary">
                     {item.role}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-accent">
-                    {item.company}
-                  </p>
                   {item.location && (
-                    <p className="mt-0.5 text-xs text-text-secondary">
+                    <p className="mt-1 text-xs text-text-secondary">
                       {item.location}
                     </p>
                   )}
@@ -85,7 +86,10 @@ export default function Experience() {
               )}
 
               {item.technologies && item.technologies.length > 0 && (
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+                <ul
+                  className="mt-5 flex flex-wrap gap-2"
+                  aria-label="Technologies used"
+                >
                   {item.technologies.map((tech) => (
                     <li key={tech}>
                       <span className="rounded-full border border-white/10 bg-background px-2.5 py-0.5 text-xs text-text-secondary">

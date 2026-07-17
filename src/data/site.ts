@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Brian De Winne',
   title: 'Frontend Game Developer',
-  role: 'PixiJS Developer at GreenMonks',
+  role: 'Frontend Game Developer',
   location: 'Rafaela, Argentina',
   tagline:
     'Versatile game and frontend developer — PixiJS, TypeScript, React and HTML5. iGaming is my deepest expertise, but my stack adapts to any interactive project.',

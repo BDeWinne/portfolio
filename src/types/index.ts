@@ -1,6 +1,5 @@
 export interface Experience {
   id: string
-  company: string
   role: string
   period: string
   location?: string
@@ -17,6 +16,9 @@ export interface Project {
   description: string
   stack: string[]
   status: ProjectStatus
+  year?: number
+  /** Short context badge, e.g. "Full-time work demo" — no employer name */
+  context?: string
   featured: boolean
   image?: string
   links?: {

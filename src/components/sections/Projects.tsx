@@ -21,7 +21,7 @@ export default function Projects() {
     <Section
       id="projects"
       title="Projects"
-      subtitle="Games and tools I'm building."
+      subtitle="Games and tools I've shipped — from recent work to earlier projects."
       className="border-t border-white/5"
     >
       {projects.length === 0 ? (
@@ -75,12 +75,25 @@ export default function Projects() {
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
+                  {project.year != null && (
+                    <time
+                      dateTime={String(project.year)}
+                      className="rounded-full border border-white/10 bg-background px-2.5 py-0.5 text-xs font-medium text-text-secondary"
+                    >
+                      {project.year}
+                    </time>
+                  )}
+                  {project.context && (
+                    <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+                      {project.context}
+                    </span>
+                  )}
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusStyles[project.status]}`}
                   >
                     {statusLabels[project.status]}
                   </span>
-                  {project.featured && (
+                  {project.featured && !project.context && (
                     <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
                       Featured
                     </span>
@@ -112,7 +125,12 @@ export default function Projects() {
                       : {})}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-muted"
                   >
-                    View Demo
+                    {project.links.demo.includes('itch.io')
+                      ? 'Play on itch.io'
+                      : project.links.demo.includes('slotslaunch') ||
+                          project.links.demo.includes('exagaming')
+                        ? 'Play Demo'
+                        : 'View Demo'}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}

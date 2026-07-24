@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
-import { experience } from '@/data/experience'
+import { getExperience } from '@/data/experience'
+import { getSiteConfig } from '@/data/site'
 import { Section } from '@/components/ui'
+import { useLocale } from '@/i18n'
 
 const itemVariants = {
   hidden: { opacity: 0, x: -16 },
@@ -16,11 +18,15 @@ const itemVariants = {
 }
 
 export default function Experience() {
+  const { locale, focus, t } = useLocale()
+  const experience = getExperience(locale)
+  const siteConfig = getSiteConfig(locale, focus)
+
   return (
     <Section
       id="experience"
-      title="Experience"
-      subtitle="Versatile game developer with a strong focus on iGaming and HTML5 casino games — demos live in Projects."
+      title={t.experience.title}
+      subtitle={siteConfig.experienceSubtitle}
       className="border-t border-white/5"
     >
       <ol className="relative space-y-0">
@@ -88,7 +94,7 @@ export default function Experience() {
               {item.technologies && item.technologies.length > 0 && (
                 <ul
                   className="mt-5 flex flex-wrap gap-2"
-                  aria-label="Technologies used"
+                  aria-label={t.experience.technologiesAria}
                 >
                   {item.technologies.map((tech) => (
                     <li key={tech}>

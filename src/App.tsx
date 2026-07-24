@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MainLayout } from '@/components/layout'
+import { LocaleProvider, RootRedirect, locales } from '@/i18n'
 
 const Home = lazy(() => import('@/pages/Home'))
 
@@ -16,20 +17,34 @@ function PageLoader() {
   )
 }
 
+function HomePage() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <Home />
+    </Suspense>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<MainLayout />}>
-          <Route
-            index
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <Home />
-              </Suspense>
-            }
-          />
+        <Route index element={<RootRedirect />} />
+        <Route
+          path="/:lang"
+          element={
+            <LocaleProvider>
+              <MainLayout />
+            </LocaleProvider>
+          }
+        >
+          <Route index element={<HomePage />} />
+          <Route path="web" element={<HomePage />} />
         </Route>
+        <Route
+          path="*"
+          element={<Navigate to={`/${locales[0]}`} replace />}
+        />
       </Routes>
     </BrowserRouter>
   )

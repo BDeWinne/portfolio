@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Mail, MapPin } from 'lucide-react'
 import profilePhoto from '@/assets/profile.png'
-import { siteConfig, specializations } from '@/data/site'
+import { getSiteConfig } from '@/data/site'
 import { Button } from '@/components/ui'
+import { useLocale } from '@/i18n'
 import { scrollToSection } from '@/utils/scroll'
 
 const fadeUp = {
@@ -15,11 +16,14 @@ const fadeUp = {
 }
 
 export default function Hero() {
+  const { locale, focus, t } = useLocale()
+  const siteConfig = getSiteConfig(locale, focus)
+
   return (
     <section
       id="hero"
       className="relative overflow-hidden pt-16 pb-24 md:pt-24 md:pb-32"
-      aria-label="Introduction"
+      aria-label={t.hero.ariaLabel}
     >
       <div
         className="pointer-events-none absolute inset-0 bg-noise"
@@ -84,7 +88,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 flex flex-wrap gap-2"
           >
-            {specializations.map((item) => (
+            {siteConfig.specializations.map((item) => (
               <span
                 key={item}
                 className="rounded-full border border-white/10 bg-surface px-3 py-1 text-xs text-text-secondary"
@@ -102,11 +106,11 @@ export default function Hero() {
             className="mt-10 flex flex-wrap gap-4"
           >
             <Button onClick={() => scrollToSection('projects')}>
-              View Projects
+              {t.hero.viewProjects}
             </Button>
             <Button variant="secondary" onClick={() => scrollToSection('contact')}>
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Contact Me
+              {t.hero.contactMe}
             </Button>
           </motion.div>
         </div>
@@ -124,7 +128,7 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface">
             <img
               src={profilePhoto}
-              alt={`Portrait of ${siteConfig.name}`}
+              alt={t.hero.portraitAlt(siteConfig.name)}
               className="aspect-[4/5] w-full object-cover object-top"
               width={480}
               height={600}
@@ -141,9 +145,9 @@ export default function Hero() {
         transition={{ delay: 1, duration: 0.5 }}
         onClick={() => scrollToSection('about')}
         className="mx-auto mt-16 flex flex-col items-center gap-2 text-text-secondary transition-colors hover:text-accent"
-        aria-label="Scroll to About Me section"
+        aria-label={t.hero.scrollToAbout}
       >
-        <span className="text-xs tracking-widest uppercase">About Me</span>
+        <span className="text-xs tracking-widest uppercase">{t.hero.aboutCue}</span>
         <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
       </motion.button>
     </section>

@@ -1,4 +1,6 @@
-import type { Project } from '@/types'
+import type { Focus, Locale } from '@/i18n'
+import type { Project, ProjectCategory } from '@/types'
+import benderTattooScreenshot from '@/assets/projects/bender-tattoo.png'
 import dotMapMakerScreenshot from '@/assets/projects/dot-map-maker.png'
 import flyingMonkeysScreenshot from '@/assets/projects/88-flying-monkeys.png'
 import diceScreenshot from '@/assets/projects/dice.png'
@@ -10,14 +12,44 @@ import blastWaveScreenshot from '@/assets/projects/blast-wave-delivery.png'
 import aulaSalvajeScreenshot from '@/assets/projects/aula-salvaje.png'
 import jefesDelOrdenScreenshot from '@/assets/projects/jefes-del-orden.png'
 
-export const projects: Project[] = [
+type ProjectBase = Omit<Project, 'description' | 'context'> & {
+  description: Record<Locale, string>
+  context?: Record<Locale, string>
+  categories: ProjectCategory[]
+}
+
+const projectBases: ProjectBase[] = [
+  {
+    id: 'bender-tattoo',
+    name: 'Bender Tattoo',
+    description: {
+      en: 'Business website for a fine-line tattoo studio in Rafaela — online booking, tattoo quote calculator and conversion-focused landing experience.',
+      es: 'Sitio para un estudio de tatuajes fine line en Rafaela — reservas online, cotizador de tatuajes y landing orientada a conversión.',
+    },
+    stack: ['Next.js', 'TypeScript', 'React'],
+    status: 'shipped',
+    categories: ['web'],
+    year: 2026,
+    featured: true,
+    context: {
+      en: 'Client web project',
+      es: 'Proyecto web para cliente',
+    },
+    image: benderTattooScreenshot,
+    links: {
+      demo: 'https://bendertatto.com',
+    },
+  },
   {
     id: 'dot-map-maker',
     name: 'Dot MapMaker',
-    description:
-      'Interactive tool for creating and editing dot-based maps for game development.',
+    description: {
+      en: 'Interactive tool for creating and editing dot-based maps for game development.',
+      es: 'Herramienta interactiva para crear y editar mapas basados en puntos para desarrollo de juegos.',
+    },
     stack: ['TypeScript', 'PixiJS', 'HTML5'],
     status: 'in-development',
+    categories: ['games', 'web'],
     year: 2026,
     featured: true,
     image: dotMapMakerScreenshot,
@@ -28,11 +60,17 @@ export const projects: Project[] = [
   {
     id: '88-flying-monkeys',
     name: '88 Flying Monkeys',
-    description:
-      'HTML5 casino slot — public demo from full-time iGaming work. One of 50+ games I contributed to in that role: fantasy theme, 5 reels and bonus features.',
+    description: {
+      en: 'HTML5 casino slot — public demo from full-time iGaming work. One of 50+ games I contributed to in that role: fantasy theme, 5 reels and bonus features.',
+      es: 'Slot de casino HTML5 — demo pública de trabajo full-time en iGaming. Uno de más de 50 juegos en los que aporté en ese rol: temática fantasy, 5 carretes y features de bonus.',
+    },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',
-    context: 'Full-time work demo',
+    categories: ['games'],
+    context: {
+      en: 'Full-time work demo',
+      es: 'Demo de trabajo full-time',
+    },
     featured: true,
     image: flyingMonkeysScreenshot,
     links: {
@@ -42,11 +80,17 @@ export const projects: Project[] = [
   {
     id: 'dice',
     name: 'Dice',
-    description:
-      'HTML5 Original / Fast Game — public demo from full-time iGaming work. Classic dice chance game with instant rounds and prize combinations (not a slot).',
+    description: {
+      en: 'HTML5 Original / Fast Game — public demo from full-time iGaming work. Classic dice chance game with instant rounds and prize combinations (not a slot).',
+      es: 'HTML5 Original / Fast Game — demo pública de trabajo full-time en iGaming. Juego clásico de dados con rondas instantáneas y combinaciones de premios (no es un slot).',
+    },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',
-    context: 'Full-time work demo',
+    categories: ['games'],
+    context: {
+      en: 'Full-time work demo',
+      es: 'Demo de trabajo full-time',
+    },
     featured: true,
     image: diceScreenshot,
     links: {
@@ -56,10 +100,13 @@ export const projects: Project[] = [
   {
     id: 'shopping-it',
     name: 'Shopping It!',
-    description:
-      'Mini shopping simulator built as a game jam-style challenge — restore, run and manage a store experience.',
+    description: {
+      en: 'Mini shopping simulator built as a game jam-style challenge — restore, run and manage a store experience.',
+      es: 'Mini simulador de shopping armado como desafío tipo game jam — restaurá, administrá y gestioná la experiencia de un local.',
+    },
     stack: ['Unity', 'C#'],
     status: 'shipped',
+    categories: ['games'],
     year: 2024,
     featured: false,
     image: shoppingItScreenshot,
@@ -70,10 +117,13 @@ export const projects: Project[] = [
   {
     id: 'jackpot',
     name: 'Jackpot',
-    description:
-      'HTML5 slot machine built with PixiJS and a TypeScript game template.',
+    description: {
+      en: 'HTML5 slot machine built with PixiJS and a TypeScript game template.',
+      es: 'Tragamoneda HTML5 armada con PixiJS y una plantilla de juego en TypeScript.',
+    },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',
+    categories: ['games'],
     year: 2024,
     featured: false,
     image: jackpotScreenshot,
@@ -84,10 +134,13 @@ export const projects: Project[] = [
   {
     id: 'eco-guardianes',
     name: 'Eco Guardianes',
-    description:
-      'Educational game focused on environmental awareness and interactive learning.',
+    description: {
+      en: 'Educational game focused on environmental awareness and interactive learning.',
+      es: 'Juego educativo enfocado en conciencia ambiental y aprendizaje interactivo.',
+    },
     stack: ['Unity', 'C#'],
     status: 'shipped',
+    categories: ['games'],
     year: 2023,
     featured: false,
     image: ecoGuardianesScreenshot,
@@ -98,10 +151,13 @@ export const projects: Project[] = [
   {
     id: 'clyn-bots',
     name: 'Clyn Bots',
-    description:
-      'Educational game featuring robot characters and interactive learning mechanics.',
+    description: {
+      en: 'Educational game featuring robot characters and interactive learning mechanics.',
+      es: 'Juego educativo con personajes robot y mecánicas de aprendizaje interactivas.',
+    },
     stack: ['Unity', 'C#'],
     status: 'shipped',
+    categories: ['games'],
     year: 2022,
     featured: false,
     image: clynBotsScreenshot,
@@ -112,10 +168,13 @@ export const projects: Project[] = [
   {
     id: 'blast-wave-delivery',
     name: 'Blast Wave Delivery',
-    description:
-      'Android platformer about delivering packages through action-packed levels.',
+    description: {
+      en: 'Android platformer about delivering packages through action-packed levels.',
+      es: 'Platformer para Android sobre entregar paquetes a través de niveles llenos de acción.',
+    },
     stack: ['Unity', 'C#', 'Android'],
     status: 'shipped',
+    categories: ['games'],
     year: 2021,
     featured: false,
     image: blastWaveScreenshot,
@@ -126,10 +185,13 @@ export const projects: Project[] = [
   {
     id: 'aula-salvaje',
     name: 'Aula Salvaje',
-    description:
-      'Educational prototype that turns classroom themes into an interactive game experience.',
+    description: {
+      en: 'Educational prototype that turns classroom themes into an interactive game experience.',
+      es: 'Prototipo educativo que convierte temas de aula en una experiencia de juego interactiva.',
+    },
     stack: ['Unity', 'C#'],
     status: 'shipped',
+    categories: ['games'],
     year: 2020,
     featured: false,
     image: aulaSalvajeScreenshot,
@@ -140,10 +202,13 @@ export const projects: Project[] = [
   {
     id: 'jefes-del-orden',
     name: 'Jefes del Orden',
-    description:
-      'Educational Android game exploring leadership and order through interactive gameplay.',
+    description: {
+      en: 'Educational Android game exploring leadership and order through interactive gameplay.',
+      es: 'Juego educativo para Android que explora liderazgo y orden a través de gameplay interactivo.',
+    },
     stack: ['Unity', 'C#', 'Android'],
     status: 'shipped',
+    categories: ['games'],
     year: 2019,
     featured: false,
     image: jefesDelOrdenScreenshot,
@@ -152,3 +217,27 @@ export const projects: Project[] = [
     },
   },
 ]
+
+function matchesFocus(categories: ProjectCategory[], focus: Focus) {
+  return categories.includes(focus)
+}
+
+export function getProjects(locale: Locale, focus: Focus = 'games'): Project[] {
+  const mapped = projectBases.map(({ description, context, ...rest }) => ({
+    ...rest,
+    description: description[locale],
+    ...(context ? { context: context[locale] } : {}),
+  }))
+
+  return [...mapped].sort((a, b) => {
+    const aMatch = matchesFocus(a.categories, focus) ? 1 : 0
+    const bMatch = matchesFocus(b.categories, focus) ? 1 : 0
+    if (aMatch !== bMatch) return bMatch - aMatch
+
+    const aFeatured = a.featured ? 1 : 0
+    const bFeatured = b.featured ? 1 : 0
+    if (aFeatured !== bFeatured) return bFeatured - aFeatured
+
+    return (b.year ?? 0) - (a.year ?? 0)
+  })
+}

@@ -1,14 +1,10 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, FolderOpen } from 'lucide-react'
-import { projects } from '@/data/projects'
+import { getProjects } from '@/data/projects'
+import { getSiteConfig } from '@/data/site'
 import type { ProjectStatus } from '@/types'
 import { Section } from '@/components/ui'
-
-const statusLabels: Record<ProjectStatus, string> = {
-  shipped: 'Shipped',
-  'in-development': 'In Development',
-  template: 'Template',
-}
+import { useLocale } from '@/i18n'
 
 const statusStyles: Record<ProjectStatus, string> = {
   shipped: 'border-accent/30 bg-accent/10 text-accent',
@@ -16,12 +12,27 @@ const statusStyles: Record<ProjectStatus, string> = {
   template: 'border-white/10 bg-white/5 text-text-secondary',
 }
 
+function demoLabel(
+  demoUrl: string,
+  labels: { itch: string; play: string; view: string },
+) {
+  if (demoUrl.includes('itch.io')) return labels.itch
+  if (demoUrl.includes('slotslaunch') || demoUrl.includes('exagaming')) {
+    return labels.play
+  }
+  return labels.view
+}
+
 export default function Projects() {
+  const { locale, focus, t } = useLocale()
+  const projects = getProjects(locale, focus)
+  const siteConfig = getSiteConfig(locale, focus)
+
   return (
     <Section
       id="projects"
-      title="Projects"
-      subtitle="Games and tools I've shipped — from recent work to earlier projects."
+      title={t.projects.title}
+      subtitle={siteConfig.projectsSubtitle}
       className="border-t border-white/5"
     >
       {projects.length === 0 ? (
@@ -37,11 +48,10 @@ export default function Projects() {
             aria-hidden="true"
           />
           <p className="text-lg font-medium text-text-primary">
-            Projects coming soon
+            {t.projects.emptyTitle}
           </p>
           <p className="mt-2 max-w-md text-sm text-text-secondary">
-            We&apos;ll add your games and tools one by one — with screenshots,
-            demos and stack details.
+            {t.projects.emptyDescription}
           </p>
         </motion.div>
       ) : (
@@ -83,6 +93,14 @@ export default function Projects() {
                       {project.year}
                     </time>
                   )}
+                  {project.categories.map((category) => (
+                    <span
+                      key={category}
+                      className="rounded-full border border-white/10 bg-background px-2.5 py-0.5 text-xs font-medium text-text-secondary"
+                    >
+                      {t.category[category]}
+                    </span>
+                  ))}
                   {project.context && (
                     <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
                       {project.context}
@@ -91,11 +109,11 @@ export default function Projects() {
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusStyles[project.status]}`}
                   >
-                    {statusLabels[project.status]}
+                    {t.projects.status[project.status]}
                   </span>
                   {project.featured && !project.context && (
                     <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
-                      Featured
+                      {t.projects.featured}
                     </span>
                   )}
                 </div>
@@ -125,12 +143,7 @@ export default function Projects() {
                       : {})}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-muted"
                   >
-                    {project.links.demo.includes('itch.io')
-                      ? 'Play on itch.io'
-                      : project.links.demo.includes('slotslaunch') ||
-                          project.links.demo.includes('exagaming')
-                        ? 'Play Demo'
-                        : 'View Demo'}
+                    {demoLabel(project.links.demo, t.projects.demo)}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 )}

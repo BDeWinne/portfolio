@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import { Award, GraduationCap, MapPin, Sparkles } from 'lucide-react'
-import { aboutContent } from '@/data/about'
-import { highlights, siteConfig } from '@/data/site'
+import { getAboutContent } from '@/data/about'
+import { getSiteConfig } from '@/data/site'
 import { Section } from '@/components/ui'
+import { useLocale } from '@/i18n'
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -18,11 +19,15 @@ const cardVariants = {
 }
 
 export default function About() {
+  const { locale, focus, t } = useLocale()
+  const siteConfig = getSiteConfig(locale, focus)
+  const aboutContent = getAboutContent(locale)
+
   return (
     <Section
       id="about"
-      title="About Me"
-      subtitle="Game & frontend developer from Argentina — versatile with PixiJS, TypeScript and interactive web experiences."
+      title={t.about.title}
+      subtitle={siteConfig.aboutSubtitle}
     >
       <div className="mb-10 flex flex-wrap items-center gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
@@ -49,7 +54,7 @@ export default function About() {
         </motion.div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {highlights.map((item, index) => (
+          {siteConfig.highlights.map((item, index) => (
             <motion.article
               key={item.label}
               custom={index}
@@ -86,7 +91,7 @@ export default function About() {
               />
             </span>
             <h3 className="text-lg font-semibold text-text-primary">
-              Education
+              {t.about.education}
             </h3>
           </div>
           <p className="font-medium text-text-primary">
@@ -112,7 +117,7 @@ export default function About() {
               <Award className="h-5 w-5 text-accent" aria-hidden="true" />
             </span>
             <h3 className="text-lg font-semibold text-text-primary">
-              Certifications
+              {t.about.certifications}
             </h3>
           </div>
           <ul className="flex flex-wrap gap-2">

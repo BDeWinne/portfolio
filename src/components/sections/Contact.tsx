@@ -2,10 +2,13 @@ import { type FormEvent, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, Send } from 'lucide-react'
 import LinkedInIcon from '@/components/ui/LinkedInIcon'
-import { siteConfig } from '@/data/site'
+import { getSiteConfig } from '@/data/site'
 import { Button, Section } from '@/components/ui'
+import { useLocale } from '@/i18n'
 
 export default function Contact() {
+  const { locale, focus, t } = useLocale()
+  const siteConfig = getSiteConfig(locale, focus)
   const [status, setStatus] = useState<'idle' | 'submitted'>('idle')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -16,8 +19,8 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      title="Contact"
-      subtitle="Have a project in mind? Let's talk."
+      title={t.contact.title}
+      subtitle={siteConfig.contactSubtitle}
       className="border-t border-white/5"
     >
       <div className="grid gap-12 lg:grid-cols-2">
@@ -29,10 +32,7 @@ export default function Contact() {
           className="space-y-6"
         >
           <p className="text-text-secondary leading-relaxed">
-            Based in {siteConfig.location}, available for freelance and
-            full-time work — interactive games, PixiJS projects, game UI,
-            frontend engineering and more. iGaming is my forte, but I adapt to
-            any project that needs a versatile developer.
+            {siteConfig.contactIntro(siteConfig.location)}
           </p>
 
           <ul className="space-y-4">
@@ -70,14 +70,14 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           onSubmit={handleSubmit}
           className="space-y-5 rounded-2xl border border-white/5 bg-surface p-6 md:p-8"
-          aria-label="Contact form"
+          aria-label={t.contact.formAria}
         >
           <div>
             <label
               htmlFor="name"
               className="mb-2 block text-sm font-medium text-text-primary"
             >
-              Name
+              {t.contact.name}
             </label>
             <input
               id="name"
@@ -86,7 +86,7 @@ export default function Contact() {
               required
               autoComplete="name"
               className="w-full rounded-lg border border-white/10 bg-background px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 transition-colors focus:border-accent/50 focus:outline-none"
-              placeholder="Your name"
+              placeholder={t.contact.namePlaceholder}
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function Contact() {
               htmlFor="email"
               className="mb-2 block text-sm font-medium text-text-primary"
             >
-              Email
+              {t.contact.email}
             </label>
             <input
               id="email"
@@ -104,7 +104,7 @@ export default function Contact() {
               required
               autoComplete="email"
               className="w-full rounded-lg border border-white/10 bg-background px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 transition-colors focus:border-accent/50 focus:outline-none"
-              placeholder="you@example.com"
+              placeholder={t.contact.emailPlaceholder}
             />
           </div>
 
@@ -113,7 +113,7 @@ export default function Contact() {
               htmlFor="message"
               className="mb-2 block text-sm font-medium text-text-primary"
             >
-              Message
+              {t.contact.message}
             </label>
             <textarea
               id="message"
@@ -121,19 +121,18 @@ export default function Contact() {
               required
               rows={4}
               className="w-full resize-none rounded-lg border border-white/10 bg-background px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary/50 transition-colors focus:border-accent/50 focus:outline-none"
-              placeholder="Tell me about your project..."
+              placeholder={t.contact.messagePlaceholder}
             />
           </div>
 
           <Button type="submit" className="w-full sm:w-auto">
             <Send className="h-4 w-4" aria-hidden="true" />
-            Send Message
+            {t.contact.send}
           </Button>
 
           {status === 'submitted' && (
             <p className="text-sm text-accent" role="status">
-              Form ready — backend integration (EmailJS / Formspree) coming
-              soon.
+              {t.contact.submitted}
             </p>
           )}
         </motion.form>

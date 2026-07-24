@@ -1,9 +1,4 @@
-export { aboutContent } from './about'
-export { experience } from './experience'
-export { projects } from './projects'
-export {
-  highlights,
-  navItems,
-  siteConfig,
-  specializations,
-} from './site'
+export { getAboutContent } from './about'
+export { getExperience } from './experience'
+export { getProjects } from './projects'
+export { getSiteConfig } from './site'

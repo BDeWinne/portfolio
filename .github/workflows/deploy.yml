@@ -1,0 +1,61 @@
+name: Deploy portfolio
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+env:
+  SLUG: portfolio
+  HUB_URL: https://tool.briandewinne.com
+  PROJECT_ID: seed-default-business
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Notify Tool Hub (building)
+        continue-on-error: true
+        run: |
+          curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
+            -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
+            -H "X-Project-Id: $PROJECT_ID" \
+            -H "Content-Type: application/json" \
+            -d "{\"slug\":\"$SLUG\",\"status\":\"BUILDING\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Build
+        run: npm ci && npm run build
+
+      - name: Upload static files to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "dist/*"
+          target: "/var/www/portfolio"
+          strip_components: 1
+
+      - name: Notify Tool Hub (success)
+        if: success()
+        run: |
+          curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
+            -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
+            -H "X-Project-Id: $PROJECT_ID" \
+            -H "Content-Type: application/json" \
+            -d "{\"slug\":\"$SLUG\",\"status\":\"SUCCESS\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+
+      - name: Notify Tool Hub (failed)
+        if: failure()
+        run: |
+          curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
+            -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
+            -H "X-Project-Id: $PROJECT_ID" \
+            -H "Content-Type: application/json" \
+            -d "{\"slug\":\"$SLUG\",\"status\":\"FAILED\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\",\"error\":\"GitHub Actions failed\"}"

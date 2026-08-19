@@ -5,15 +5,32 @@ import LinkedInIcon from '@/components/ui/LinkedInIcon'
 import { getSiteConfig } from '@/data/site'
 import { Button, Section } from '@/components/ui'
 import { useLocale } from '@/i18n'
+import { submitHubForm } from '@/lib/tool-hub'
 
 export default function Contact() {
   const { locale, focus, t } = useLocale()
   const siteConfig = getSiteConfig(locale, focus)
-  const [status, setStatus] = useState<'idle' | 'submitted'>('idle')
+  const [status, setStatus] = useState<
+    'idle' | 'submitting' | 'submitted' | 'error'
+  >('idle')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setStatus('submitted')
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setStatus('submitting')
+    try {
+      await submitHubForm('contacto', {
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        message: String(data.get('message') ?? ''),
+        website: String(data.get('website') ?? ''),
+      })
+      form.reset()
+      setStatus('submitted')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -69,9 +86,20 @@ export default function Contact() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-white/5 bg-surface p-6 md:p-8"
+          className="relative space-y-5 rounded-2xl border border-white/5 bg-surface p-6 md:p-8"
           aria-label={t.contact.formAria}
         >
+          <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label htmlFor="website">Website</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
           <div>
             <label
               htmlFor="name"
@@ -125,16 +153,21 @@ export default function Contact() {
             />
           </div>
 
-          <Button type="submit" className="w-full sm:w-auto">
+          <Button type="submit" className="w-full sm:w-auto" disabled={status === 'submitting'}>
             <Send className="h-4 w-4" aria-hidden="true" />
-            {t.contact.send}
+            {status === 'submitting' ? t.contact.sending : t.contact.send}
           </Button>
 
-          {status === 'submitted' && (
+          {status === 'submitted' ? (
             <p className="text-sm text-accent" role="status">
               {t.contact.submitted}
             </p>
-          )}
+          ) : null}
+          {status === 'error' ? (
+            <p className="text-sm text-red-400" role="alert">
+              {t.contact.error}
+            </p>
+          ) : null}
         </motion.form>
       </div>
     </Section>

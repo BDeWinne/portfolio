@@ -71,7 +71,9 @@ export type Messages = {
     message: string
     messagePlaceholder: string
     send: string
+    sending: string
     submitted: string
+    error: string
   }
   footer: {
     rights: string
@@ -160,8 +162,9 @@ const en: Messages = {
     message: 'Message',
     messagePlaceholder: 'Tell me about your project...',
     send: 'Send Message',
-    submitted:
-      'Form ready — backend integration (EmailJS / Formspree) coming soon.',
+    sending: 'Sending…',
+    submitted: 'Thanks — I’ll get back to you soon.',
+    error: 'Could not send. Try again or email me directly.',
   },
   footer: {
     rights: 'All rights reserved.',
@@ -251,8 +254,9 @@ const es: Messages = {
     message: 'Mensaje',
     messagePlaceholder: 'Contame sobre tu proyecto...',
     send: 'Enviar mensaje',
-    submitted:
-      'Formulario listo — la integración del backend (EmailJS / Formspree) llega pronto.',
+    sending: 'Enviando…',
+    submitted: 'Gracias — te respondo a la brevedad.',
+    error: 'No se pudo enviar. Probá de nuevo o escribime por mail.',
   },
   footer: {
     rights: 'Todos los derechos reservados.',

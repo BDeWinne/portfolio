@@ -4,6 +4,7 @@ import { MainLayout } from '@/components/layout'
 import { LocaleProvider, RootRedirect, locales } from '@/i18n'
 
 const Home = lazy(() => import('@/pages/Home'))
+const ContactPage = lazy(() => import('@/pages/ContactPage'))
 
 function PageLoader() {
   return (
@@ -25,11 +26,27 @@ function HomePage() {
   )
 }
 
+function ContactRoute() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <ContactPage />
+    </Suspense>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route index element={<RootRedirect />} />
+        <Route
+          path="/contacto"
+          element={<Navigate to="/es/contacto" replace />}
+        />
+        <Route
+          path="/contact"
+          element={<Navigate to="/en/contacto" replace />}
+        />
         <Route
           path="/:lang"
           element={
@@ -40,6 +57,7 @@ export default function App() {
         >
           <Route index element={<HomePage />} />
           <Route path="web" element={<HomePage />} />
+          <Route path="contacto" element={<ContactRoute />} />
         </Route>
         <Route
           path="*"

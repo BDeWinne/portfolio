@@ -18,11 +18,18 @@ jobs:
       - name: Notify Tool Hub (building)
         continue-on-error: true
         run: |
+          export MSG=$(git log -1 --pretty=%s)
+          PAYLOAD=$(jq -n \
+            --arg slug "$SLUG" \
+            --arg sha "$GITHUB_SHA" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{slug:$slug,status:"BUILDING",commitSha:$sha,commitMessage:env.MSG,branch:$branch,githubRunUrl:$url}')
           curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
             -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
             -H "X-Project-Id: $PROJECT_ID" \
             -H "Content-Type: application/json" \
-            -d "{\"slug\":\"$SLUG\",\"status\":\"BUILDING\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+            -d "$PAYLOAD"
 
       - uses: actions/setup-node@v4
         with:
@@ -45,17 +52,31 @@ jobs:
       - name: Notify Tool Hub (success)
         if: success()
         run: |
+          export MSG=$(git log -1 --pretty=%s)
+          PAYLOAD=$(jq -n \
+            --arg slug "$SLUG" \
+            --arg sha "$GITHUB_SHA" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{slug:$slug,status:"SUCCESS",commitSha:$sha,commitMessage:env.MSG,branch:$branch,githubRunUrl:$url}')
           curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
             -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
             -H "X-Project-Id: $PROJECT_ID" \
             -H "Content-Type: application/json" \
-            -d "{\"slug\":\"$SLUG\",\"status\":\"SUCCESS\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}"
+            -d "$PAYLOAD"
 
       - name: Notify Tool Hub (failed)
         if: failure()
         run: |
+          export MSG=$(git log -1 --pretty=%s)
+          PAYLOAD=$(jq -n \
+            --arg slug "$SLUG" \
+            --arg sha "$GITHUB_SHA" \
+            --arg branch "$GITHUB_REF_NAME" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{slug:$slug,status:"FAILED",commitSha:$sha,commitMessage:env.MSG,branch:$branch,githubRunUrl:$url,error:"GitHub Actions failed"}')
           curl -sS -X POST "$HUB_URL/api/v1/hosting/deployments/report" \
             -H "Authorization: Bearer ${{ secrets.TOOL_HUB_API_KEY }}" \
             -H "X-Project-Id: $PROJECT_ID" \
             -H "Content-Type: application/json" \
-            -d "{\"slug\":\"$SLUG\",\"status\":\"FAILED\",\"commitSha\":\"$GITHUB_SHA\",\"branch\":\"$GITHUB_REF_NAME\",\"githubRunUrl\":\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\",\"error\":\"GitHub Actions failed\"}"
+            -d "$PAYLOAD"

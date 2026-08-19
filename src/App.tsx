@@ -1,10 +1,38 @@
-import { lazy, Suspense } from 'react'
+import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { MainLayout } from '@/components/layout'
 import { LocaleProvider, RootRedirect, locales } from '@/i18n'
+import { reportPageCrash } from '@/lib/tool-hub'
 
 const Home = lazy(() => import('@/pages/Home'))
 const ContactPage = lazy(() => import('@/pages/ContactPage'))
+
+class CrashBoundary extends Component<
+  { children: ReactNode },
+  { error: Error | null }
+> {
+  state = { error: null as Error | null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    reportPageCrash(error, info.componentStack ?? undefined)
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex min-h-[50svh] flex-col items-center justify-center gap-2 px-6 text-center">
+          <p className="text-sm text-white/80">Esta página se rompió.</p>
+          <p className="max-w-md text-xs text-white/40">{this.state.error.message}</p>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 function PageLoader() {
   return (
@@ -51,7 +79,9 @@ export default function App() {
           path="/:lang"
           element={
             <LocaleProvider>
-              <MainLayout />
+              <CrashBoundary>
+                <MainLayout />
+              </CrashBoundary>
             </LocaleProvider>
           }
         >

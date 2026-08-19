@@ -39,10 +39,17 @@ export function installErrorBeacon() {
     }).catch(() => undefined);
   };
   window.addEventListener("error", (event) => {
-    report(
-      event.message || "error",
-      event.error instanceof Error ? event.error.stack : undefined,
-    );
+    const where =
+      event.filename && event.lineno
+        ? `${event.filename}:${event.lineno}:${event.colno}`
+        : "";
+    const stack = [
+      event.error instanceof Error ? event.error.stack : "",
+      where,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    report(event.message || "error", stack || undefined);
   });
   window.addEventListener("unhandledrejection", (event) => {
     const reason = event.reason;
@@ -52,4 +59,25 @@ export function installErrorBeacon() {
     }
     report(String(reason || "unhandledrejection"));
   });
+}
+
+export function reportPageCrash(error: Error, componentStack?: string) {
+  const stack = [
+    error.stack ?? "",
+    componentStack ? `React:\n${componentStack}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const body: Record<string, string> = {
+    message: error.message.slice(0, 500),
+    pageUrl: window.location.href.slice(0, 500),
+    site: SITE_DOMAIN,
+  };
+  if (stack) body.stack = stack.slice(0, 4000);
+  void fetch(`${HUB_URL}/api/v1/hosting/errors/report`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    keepalive: true,
+  }).catch(() => undefined);
 }

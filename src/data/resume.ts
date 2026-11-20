@@ -4,7 +4,7 @@ const shared = {
   name: 'Brian De Winne',
   phone: '+54 9 (3492) 566603',
   phoneHref: 'tel:+5493492566603',
-  email: 'brian.dewinne1@hotmail.com',
+  email: 'brian.dewinne1@gmail.com',
   location: 'Rafaela, Santa Fe, Argentina',
   nationality: {
     en: 'Argentinian',

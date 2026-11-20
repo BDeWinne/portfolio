@@ -13,7 +13,7 @@ const byLocaleAndFocus = {
       title: 'Frontend Game Developer',
       role: 'Frontend Game Developer',
       tagline:
-        'Versatile game and frontend developer — PixiJS, TypeScript, React and HTML5. iGaming is my deepest expertise, but my stack adapts to any interactive project.',
+        'I build games and interactive interfaces with PixiJS, TypeScript and React. Most of my recent work is in iGaming.',
       specializations: [
         'TypeScript',
         'PixiJS',
@@ -24,24 +24,21 @@ const byLocaleAndFocus = {
       ],
       meta: {
         title:
-          'Brian De Winne | Frontend Game Developer — PixiJS & TypeScript',
+          'Brian De Winne | Frontend Game Developer - PixiJS & TypeScript',
         description:
-          'Brian De Winne — Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
+          'Brian De Winne - Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
       },
-      aboutSubtitle:
-        'Game & frontend developer from Argentina — versatile with PixiJS, TypeScript and interactive web experiences.',
-      projectsSubtitle:
-        "Games and tools I've shipped — from recent work to earlier projects.",
-      experienceSubtitle:
-        'Versatile game developer with a strong focus on iGaming and HTML5 casino games — demos live in Projects.',
-      contactSubtitle: "Have a project in mind? Let's talk.",
+      aboutSubtitle: 'A bit about me and how I work.',
+      projectsSubtitle: 'Selected games and tools.',
+      experienceSubtitle: 'Roles and projects over the years.',
+      contactSubtitle: 'If you want to work together, write me.',
       contactIntro: (location: string) =>
-        `Based in ${location}, available for freelance and full-time work — interactive games, PixiJS projects, game UI, frontend engineering and more. iGaming is my forte, but I adapt to any project that needs a versatile developer.`,
+        `Based in ${location}. Open to freelance and full-time work on games, PixiJS projects and frontend.`,
       highlights: [
         {
           label: 'iGaming Expertise',
           description:
-            'Deep production experience in HTML5 casino games — my strongest domain',
+            'Production experience in HTML5 casino games',
         },
         {
           label: 'PixiJS & Web Games',
@@ -51,7 +48,7 @@ const byLocaleAndFocus = {
         {
           label: 'Versatile Stack',
           description:
-            'TypeScript, React, Unity, C# — games, tools or interactive apps',
+            'TypeScript, React, Unity and C# for games, tools or interactive apps',
         },
         {
           label: 'Full Pipeline',
@@ -64,7 +61,7 @@ const byLocaleAndFocus = {
       title: 'Desarrollador Frontend de Juegos',
       role: 'Desarrollador Frontend de Juegos',
       tagline:
-        'Desarrollador de juegos y frontend versátil — PixiJS, TypeScript, React y HTML5. El iGaming es mi expertise más profunda, pero mi stack se adapta a cualquier proyecto interactivo.',
+        'Hago juegos e interfaces interactivas con PixiJS, TypeScript y React. Últimamente trabajo mucho en iGaming.',
       specializations: [
         'TypeScript',
         'PixiJS',
@@ -75,24 +72,21 @@ const byLocaleAndFocus = {
       ],
       meta: {
         title:
-          'Brian De Winne | Desarrollador Frontend de Juegos — PixiJS y TypeScript',
+          'Brian De Winne | Desarrollador Frontend de Juegos - PixiJS y TypeScript',
         description:
-          'Brian De Winne — Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
+          'Brian De Winne - Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
       },
-      aboutSubtitle:
-        'Desarrollador de juegos y frontend de Argentina — versátil con PixiJS, TypeScript y experiencias web interactivas.',
-      projectsSubtitle:
-        'Juegos y herramientas que publiqué — del trabajo reciente a proyectos anteriores.',
-      experienceSubtitle:
-        'Desarrollador de juegos versátil con fuerte foco en iGaming y slots HTML5 — las demos están en Proyectos.',
-      contactSubtitle: '¿Tenés un proyecto en mente? Hablemos.',
+      aboutSubtitle: 'Un poco sobre mí y cómo trabajo.',
+      projectsSubtitle: 'Algunos juegos y herramientas.',
+      experienceSubtitle: 'Roles y proyectos a lo largo de los años.',
+      contactSubtitle: 'Si querés laburar juntos, escribime.',
       contactIntro: (location: string) =>
-        `Basado en ${location}, disponible para freelance y full-time — juegos interactivos, proyectos PixiJS, UI de juegos, frontend y más. El iGaming es mi fuerte, pero me adapto a cualquier proyecto que necesite un desarrollador versátil.`,
+        `Vivo en ${location}. Abierto a freelance y full-time en juegos, proyectos PixiJS y frontend.`,
       highlights: [
         {
           label: 'Expertise en iGaming',
           description:
-            'Experiencia profunda en producción de juegos de casino HTML5 — mi dominio más fuerte',
+            'Experiencia en producción de juegos de casino HTML5',
         },
         {
           label: 'PixiJS y juegos web',
@@ -102,7 +96,7 @@ const byLocaleAndFocus = {
         {
           label: 'Stack versátil',
           description:
-            'TypeScript, React, Unity, C# — juegos, herramientas o apps interactivas',
+            'TypeScript, React, Unity y C# para juegos, herramientas o apps interactivas',
         },
         {
           label: 'Pipeline completo',
@@ -117,7 +111,7 @@ const byLocaleAndFocus = {
       title: 'Web Developer',
       role: 'Web Developer',
       tagline:
-        'I build modern websites and product UIs — booking flows, quote tools and polished frontend experiences with React, TypeScript and Next.js. Background in interactive games means clean UX and attention to detail.',
+        'I build websites with React, TypeScript and Next.js: bookings, quotes and clear product UI.',
       specializations: [
         'React',
         'Next.js',
@@ -127,19 +121,16 @@ const byLocaleAndFocus = {
         'Product UI',
       ],
       meta: {
-        title: 'Brian De Winne | Web Developer — React, Next.js & TypeScript',
+        title: 'Brian De Winne | Web Developer - React, Next.js & TypeScript',
         description:
-          'Brian De Winne — Web developer building modern sites, booking systems and quote tools with React, Next.js and TypeScript. Based in Rafaela, Argentina.',
+          'Brian De Winne - Web developer building modern sites, booking systems and quote tools with React, Next.js and TypeScript. Based in Rafaela, Argentina.',
       },
-      aboutSubtitle:
-        'Web developer from Argentina — modern sites, booking flows and interactive frontend with React and TypeScript.',
-      projectsSubtitle:
-        'Web products and tools I have shipped — live sites first, then related interactive work.',
-      experienceSubtitle:
-        'Frontend and interactive product experience — from web apps to high-performance HTML5 interfaces.',
-      contactSubtitle: 'Need a site, booking flow or quote tool? Let’s talk.',
+      aboutSubtitle: 'A bit about me and how I work.',
+      projectsSubtitle: 'Selected client websites and tools.',
+      experienceSubtitle: 'Roles and projects over the years.',
+      contactSubtitle: 'If you need a site, write me.',
       contactIntro: (location: string) =>
-        `Based in ${location}, available for freelance and full-time web work — marketing sites, booking systems, quote tools, dashboards and custom frontend. Strong UI craft from years building interactive products.`,
+        `Based in ${location}. Open to freelance and full-time web work: sites, bookings, quote tools and custom frontend.`,
       highlights: [
         {
           label: 'Product Websites',
@@ -154,7 +145,7 @@ const byLocaleAndFocus = {
         {
           label: 'Modern Frontend',
           description:
-            'React, Next.js and TypeScript — maintainable UI and solid UX',
+            'React, Next.js and TypeScript for clear, maintainable UI',
         },
         {
           label: 'Interactive Craft',
@@ -167,7 +158,7 @@ const byLocaleAndFocus = {
       title: 'Desarrollador Web',
       role: 'Desarrollador Web',
       tagline:
-        'Armo sitios modernos y UIs de producto — reservas, cotizadores y experiencias frontend con React, TypeScript y Next.js. Mi background en juegos interactivos se nota en el UX y el detalle.',
+        'Armo sitios con React, TypeScript y Next.js. Reservas, cotizadores y UI clara.',
       specializations: [
         'React',
         'Next.js',
@@ -178,19 +169,16 @@ const byLocaleAndFocus = {
       ],
       meta: {
         title:
-          'Brian De Winne | Desarrollador Web — React, Next.js y TypeScript',
+          'Brian De Winne | Desarrollador Web - React, Next.js y TypeScript',
         description:
-          'Brian De Winne — Desarrollador web: sitios modernos, sistemas de reserva y cotizadores con React, Next.js y TypeScript. Rafaela, Argentina.',
+          'Brian De Winne - Desarrollador web: sitios modernos, sistemas de reserva y cotizadores con React, Next.js y TypeScript. Rafaela, Argentina.',
       },
-      aboutSubtitle:
-        'Desarrollador web de Argentina — sitios modernos, flujos de reserva y frontend interactivo con React y TypeScript.',
-      projectsSubtitle:
-        'Productos web y herramientas que publiqué — primero sitios en vivo, después trabajo interactivo relacionado.',
-      experienceSubtitle:
-        'Experiencia en frontend y productos interactivos — de apps web a interfaces HTML5 de alto rendimiento.',
-      contactSubtitle: '¿Necesitás un sitio, reservas o un cotizador? Hablemos.',
+      aboutSubtitle: 'Un poco sobre mí y cómo trabajo.',
+      projectsSubtitle: 'Sitios y herramientas para clientes.',
+      experienceSubtitle: 'Roles y proyectos a lo largo de los años.',
+      contactSubtitle: 'Si necesitás un sitio, escribime.',
       contactIntro: (location: string) =>
-        `Basado en ${location}, disponible para freelance y full-time web — sitios, sistemas de reserva, cotizadores, dashboards y frontend a medida. Años haciendo productos interactivos se notan en el craft de la UI.`,
+        `Vivo en ${location}. Abierto a freelance y full-time web: sitios, reservas, cotizadores y frontend a medida.`,
       highlights: [
         {
           label: 'Sitios de producto',
@@ -205,7 +193,7 @@ const byLocaleAndFocus = {
         {
           label: 'Frontend moderno',
           description:
-            'React, Next.js y TypeScript — UI mantenible y buen UX',
+            'React, Next.js y TypeScript para UI clara y mantenible',
         },
         {
           label: 'Craft interactivo',

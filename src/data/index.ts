@@ -1,4 +1,5 @@
 export { getAboutContent } from './about'
 export { getExperience } from './experience'
 export { getProjects } from './projects'
+export { getResumeContent } from './resume'
 export { getSiteConfig } from './site'

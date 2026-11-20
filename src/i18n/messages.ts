@@ -84,9 +84,9 @@ export type Messages = {
 
 const en: Messages = {
   meta: {
-    title: 'Brian De Winne | Frontend Game Developer — PixiJS & TypeScript',
+    title: 'Brian De Winne | Frontend Game Developer - PixiJS & TypeScript',
     description:
-      'Brian De Winne — Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
+      'Brian De Winne - Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
   },
   skipToContent: 'Skip to main content',
   nav: {
@@ -120,17 +120,17 @@ const en: Messages = {
   about: {
     title: 'About Me',
     subtitle:
-      'Game & frontend developer from Argentina — versatile with PixiJS, TypeScript and interactive web experiences.',
+      'Game & frontend developer from Argentina - versatile with PixiJS, TypeScript and interactive web experiences.',
     education: 'Education',
     certifications: 'Certifications',
   },
   projects: {
     title: 'Projects',
     subtitle:
-      "Games and tools I've shipped — from recent work to earlier projects.",
+      "Games and tools I've shipped - from recent work to earlier projects.",
     emptyTitle: 'Projects coming soon',
     emptyDescription:
-      "We'll add your games and tools one by one — with screenshots, demos and stack details.",
+      "We'll add your games and tools one by one - with screenshots, demos and stack details.",
     featured: 'Featured',
     status: {
       shipped: 'Shipped',
@@ -146,14 +146,14 @@ const en: Messages = {
   experience: {
     title: 'Experience',
     subtitle:
-      'Versatile game developer with a strong focus on iGaming and HTML5 casino games — demos live in Projects.',
+      'Versatile game developer with a strong focus on iGaming and HTML5 casino games - demos live in Projects.',
     technologiesAria: 'Technologies used',
   },
   contact: {
     title: 'Contact',
     subtitle: "Have a project in mind? Let's talk.",
     intro: (location) =>
-      `Based in ${location}, available for freelance and full-time work — interactive games, PixiJS projects, game UI, frontend engineering and more. iGaming is my forte, but I adapt to any project that needs a versatile developer.`,
+      `Based in ${location}, available for freelance and full-time work - interactive games, PixiJS projects, game UI, frontend engineering and more. iGaming is my forte, but I adapt to any project that needs a versatile developer.`,
     formAria: 'Contact form',
     name: 'Name',
     namePlaceholder: 'Your name',
@@ -163,7 +163,7 @@ const en: Messages = {
     messagePlaceholder: 'Tell me about your project...',
     send: 'Send Message',
     sending: 'Sending…',
-    submitted: 'Thanks — I’ll get back to you soon.',
+    submitted: "Thanks. I'll get back to you soon.",
     error: 'Could not send. Try again or email me directly.',
   },
   footer: {
@@ -176,9 +176,9 @@ const en: Messages = {
 const es: Messages = {
   meta: {
     title:
-      'Brian De Winne | Desarrollador Frontend de Juegos — PixiJS y TypeScript',
+      'Brian De Winne | Desarrollador Frontend de Juegos - PixiJS y TypeScript',
     description:
-      'Brian De Winne — Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
+      'Brian De Winne - Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
   },
   skipToContent: 'Saltar al contenido principal',
   nav: {
@@ -212,17 +212,17 @@ const es: Messages = {
   about: {
     title: 'Sobre mí',
     subtitle:
-      'Desarrollador de juegos y frontend de Argentina — versátil con PixiJS, TypeScript y experiencias web interactivas.',
+      'Desarrollador de juegos y frontend de Argentina - versátil con PixiJS, TypeScript y experiencias web interactivas.',
     education: 'Educación',
     certifications: 'Certificaciones',
   },
   projects: {
     title: 'Proyectos',
     subtitle:
-      'Juegos y herramientas que publiqué — del trabajo reciente a proyectos anteriores.',
+      'Juegos y herramientas que publiqué - del trabajo reciente a proyectos anteriores.',
     emptyTitle: 'Proyectos próximamente',
     emptyDescription:
-      'Vamos a sumar tus juegos y herramientas de a uno — con capturas, demos y detalles del stack.',
+      'Vamos a sumar tus juegos y herramientas de a uno - con capturas, demos y detalles del stack.',
     featured: 'Destacado',
     status: {
       shipped: 'Publicado',
@@ -238,14 +238,14 @@ const es: Messages = {
   experience: {
     title: 'Experiencia',
     subtitle:
-      'Desarrollador de juegos versátil con fuerte foco en iGaming y slots HTML5 — las demos están en Proyectos.',
+      'Desarrollador de juegos versátil con fuerte foco en iGaming y slots HTML5 - las demos están en Proyectos.',
     technologiesAria: 'Tecnologías usadas',
   },
   contact: {
     title: 'Contacto',
     subtitle: '¿Tenés un proyecto en mente? Hablemos.',
     intro: (location) =>
-      `Basado en ${location}, disponible para freelance y full-time — juegos interactivos, proyectos PixiJS, UI de juegos, frontend y más. El iGaming es mi fuerte, pero me adapto a cualquier proyecto que necesite un desarrollador versátil.`,
+      `Basado en ${location}, disponible para freelance y full-time - juegos interactivos, proyectos PixiJS, UI de juegos, frontend y más. El iGaming es mi fuerte, pero me adapto a cualquier proyecto que necesite un desarrollador versátil.`,
     formAria: 'Formulario de contacto',
     name: 'Nombre',
     namePlaceholder: 'Tu nombre',
@@ -255,7 +255,7 @@ const es: Messages = {
     messagePlaceholder: 'Contame sobre tu proyecto...',
     send: 'Enviar mensaje',
     sending: 'Enviando…',
-    submitted: 'Gracias — te respondo a la brevedad.',
+    submitted: 'Gracias. Te respondo a la brevedad.',
     error: 'No se pudo enviar. Probá de nuevo o escribime por mail.',
   },
   footer: {

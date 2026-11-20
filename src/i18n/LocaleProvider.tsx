@@ -48,9 +48,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!valid) return
 
+    document.documentElement.lang = locale
+
+    // Resume page owns its own title / robots meta.
+    if (/\/resume\/?$/.test(pathname)) return
+
     const site = getSiteConfig(locale, focus)
 
-    document.documentElement.lang = locale
     document.title = site.meta.title
 
     document
@@ -76,7 +80,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     document
       .querySelector('meta[name="twitter:description"]')
       ?.setAttribute('content', site.meta.description)
-  }, [locale, focus, valid])
+  }, [locale, focus, valid, pathname])
 
   if (!valid) {
     return <Navigate to={`/${detectBrowserLocale()}`} replace />

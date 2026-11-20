@@ -1,6 +1,8 @@
 import type { Focus, Locale } from '@/i18n'
 import type { Project, ProjectCategory } from '@/types'
-import benderTattooScreenshot from '@/assets/projects/bender-tattoo.png'
+import benderTattooScreenshot from '@/assets/projects/bender-tattoo.jpg'
+import pinkEsteticaScreenshot from '@/assets/projects/pink-estetica.jpg'
+import canavesioEventosScreenshot from '@/assets/projects/canavesio-eventos.jpg'
 import dotMapMakerScreenshot from '@/assets/projects/dot-map-maker.png'
 import flyingMonkeysScreenshot from '@/assets/projects/88-flying-monkeys.png'
 import diceScreenshot from '@/assets/projects/dice.png'
@@ -23,8 +25,8 @@ const projectBases: ProjectBase[] = [
     id: 'bender-tattoo',
     name: 'Bender Tattoo',
     description: {
-      en: 'Business website for a fine-line tattoo studio in Rafaela — online booking, tattoo quote calculator and conversion-focused landing experience.',
-      es: 'Sitio para un estudio de tatuajes fine line en Rafaela — reservas online, cotizador de tatuajes y landing orientada a conversión.',
+      en: 'Business website for a fine-line tattoo studio in Rafaela, with online booking and a tattoo quote calculator.',
+      es: 'Sitio para un estudio de tatuajes fine line en Rafaela, con reservas online y cotizador de tatuajes.',
     },
     stack: ['Next.js', 'TypeScript', 'React'],
     status: 'shipped',
@@ -38,6 +40,48 @@ const projectBases: ProjectBase[] = [
     image: benderTattooScreenshot,
     links: {
       demo: 'https://bendertatto.com',
+    },
+  },
+  {
+    id: 'pink-estetica',
+    name: 'PINK Estética',
+    description: {
+      en: 'Beauty center website in Rafaela with services, online quotes and booking for independent professionals.',
+      es: 'Sitio de centro de estética en Rafaela, con servicios, cotizaciones y reservas online.',
+    },
+    stack: ['Next.js', 'TypeScript', 'React'],
+    status: 'shipped',
+    categories: ['web'],
+    year: 2026,
+    featured: true,
+    context: {
+      en: 'Client web project',
+      es: 'Proyecto web para cliente',
+    },
+    image: pinkEsteticaScreenshot,
+    links: {
+      demo: 'https://pinkesteticarafaela.com/',
+    },
+  },
+  {
+    id: 'canavesio-eventos',
+    name: 'Canavesio Eventos',
+    description: {
+      en: 'Event venue site in Rafaela with salon pages, availability and online booking for weddings and celebrations.',
+      es: 'Sitio de salones de eventos en Rafaela, con presentación de salones, disponibilidad y reservas online.',
+    },
+    stack: ['Next.js', 'TypeScript', 'React'],
+    status: 'shipped',
+    categories: ['web'],
+    year: 2026,
+    featured: true,
+    context: {
+      en: 'Client web project',
+      es: 'Proyecto web para cliente',
+    },
+    image: canavesioEventosScreenshot,
+    links: {
+      demo: 'https://canavesioeventos.com/',
     },
   },
   {
@@ -61,8 +105,8 @@ const projectBases: ProjectBase[] = [
     id: '88-flying-monkeys',
     name: '88 Flying Monkeys',
     description: {
-      en: 'HTML5 casino slot — public demo from full-time iGaming work. One of 50+ games I contributed to in that role: fantasy theme, 5 reels and bonus features.',
-      es: 'Slot de casino HTML5 — demo pública de trabajo full-time en iGaming. Uno de más de 50 juegos en los que aporté en ese rol: temática fantasy, 5 carretes y features de bonus.',
+      en: 'HTML5 casino slot. Public demo from full-time iGaming work. One of 50+ games I contributed to: fantasy theme, 5 reels and bonus features.',
+      es: 'Slot de casino HTML5. Demo pública de trabajo full-time en iGaming. Uno de más de 50 juegos en los que aporté: temática fantasy, 5 carretes y features de bonus.',
     },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',
@@ -81,8 +125,8 @@ const projectBases: ProjectBase[] = [
     id: 'dice',
     name: 'Dice',
     description: {
-      en: 'HTML5 Original / Fast Game — public demo from full-time iGaming work. Classic dice chance game with instant rounds and prize combinations (not a slot).',
-      es: 'HTML5 Original / Fast Game — demo pública de trabajo full-time en iGaming. Juego clásico de dados con rondas instantáneas y combinaciones de premios (no es un slot).',
+      en: 'HTML5 Original / Fast Game. Public demo from full-time iGaming work. Classic dice chance game with instant rounds and prize combinations (not a slot).',
+      es: 'HTML5 Original / Fast Game. Demo pública de trabajo full-time en iGaming. Juego clásico de dados con rondas instantáneas y combinaciones de premios (no es un slot).',
     },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',
@@ -101,8 +145,8 @@ const projectBases: ProjectBase[] = [
     id: 'shopping-it',
     name: 'Shopping It!',
     description: {
-      en: 'Mini shopping simulator built as a game jam-style challenge — restore, run and manage a store experience.',
-      es: 'Mini simulador de shopping armado como desafío tipo game jam — restaurá, administrá y gestioná la experiencia de un local.',
+      en: 'Mini shopping simulator built as a game jam-style challenge. Restore, run and manage a store.',
+      es: 'Mini simulador de shopping armado como desafío tipo game jam. Restaurá, administrá y gestioná un local.',
     },
     stack: ['Unity', 'C#'],
     status: 'shipped',
@@ -223,17 +267,15 @@ function matchesFocus(categories: ProjectCategory[], focus: Focus) {
 }
 
 export function getProjects(locale: Locale, focus: Focus = 'games'): Project[] {
-  const mapped = projectBases.map(({ description, context, ...rest }) => ({
-    ...rest,
-    description: description[locale],
-    ...(context ? { context: context[locale] } : {}),
-  }))
+  const mapped = projectBases
+    .filter((project) => matchesFocus(project.categories, focus))
+    .map(({ description, context, ...rest }) => ({
+      ...rest,
+      description: description[locale],
+      ...(context ? { context: context[locale] } : {}),
+    }))
 
   return [...mapped].sort((a, b) => {
-    const aMatch = matchesFocus(a.categories, focus) ? 1 : 0
-    const bMatch = matchesFocus(b.categories, focus) ? 1 : 0
-    if (aMatch !== bMatch) return bMatch - aMatch
-
     const aFeatured = a.featured ? 1 : 0
     const bFeatured = b.featured ? 1 : 0
     if (aFeatured !== bFeatured) return bFeatured - aFeatured

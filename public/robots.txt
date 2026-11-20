@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /en/resume
+Disallow: /es/resume
+Disallow: /resume
+Disallow: /cv
 
 Sitemap: /sitemap.xml

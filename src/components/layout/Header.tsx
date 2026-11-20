@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useActiveSection } from '@/hooks'
 import { getSiteConfig } from '@/data/site'
 import { buildPath, useLocale, type Focus, type Locale } from '@/i18n'
@@ -46,8 +46,12 @@ function ToggleGroup({
 
 export default function Header() {
   const { locale, focus, t } = useLocale()
+  const { pathname } = useLocation()
   const siteConfig = getSiteConfig(locale, focus)
   const activeSection = useActiveSection([...navIds])
+  const isResumePage = /\/resume\/?$/.test(pathname)
+  const isContactPage = /\/contacto\/?$/.test(pathname)
+  const showSectionNav = !isResumePage && !isContactPage
 
   const navItems = [
     { id: 'about', label: t.nav.about },
@@ -56,35 +60,53 @@ export default function Header() {
     { id: 'contact', label: t.nav.contact },
   ] as const
 
+  function languagePath(code: Locale) {
+    if (isResumePage) return `/${code}/resume`
+    if (isContactPage) return `/${code}/contacto`
+    return buildPath(code, focus)
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => scrollToSection('hero')}
-            className="shrink-0 text-sm font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
-            aria-label={`${siteConfig.name} — scroll to top`}
-          >
-            BDW<span className="text-accent">.</span>
-          </button>
+          {isResumePage || isContactPage ? (
+            <Link
+              to={buildPath(locale, focus)}
+              className="shrink-0 text-sm font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
+              aria-label={`${siteConfig.name} - home`}
+            >
+              BDW<span className="text-accent">.</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => scrollToSection('hero')}
+              className="shrink-0 text-sm font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
+              aria-label={`${siteConfig.name} - scroll to top`}
+            >
+              BDW<span className="text-accent">.</span>
+            </button>
+          )}
 
           <div className="flex items-center gap-2">
-            <ToggleGroup
-              label={t.focus.label}
-              options={(['games', 'web'] as const).map((code: Focus) => ({
-                key: code,
-                to: buildPath(locale, code),
-                text: t.focus[code],
-                active: focus === code,
-              }))}
-            />
+            {!isResumePage && (
+              <ToggleGroup
+                label={t.focus.label}
+                options={(['games', 'web'] as const).map((code: Focus) => ({
+                  key: code,
+                  to: buildPath(locale, code),
+                  text: t.focus[code],
+                  active: focus === code,
+                }))}
+              />
+            )}
 
             <ToggleGroup
               label={t.language.label}
               options={(['en', 'es'] as const).map((code: Locale) => ({
                 key: code,
-                to: buildPath(code, focus),
+                to: languagePath(code),
                 text: t.language[code],
                 active: locale === code,
                 lang: code,
@@ -93,36 +115,38 @@ export default function Header() {
           </div>
         </div>
 
-        <nav aria-label="Main navigation">
-          <ul className="flex items-center gap-1 overflow-x-auto sm:justify-end sm:gap-2">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id
+        {showSectionNav && (
+          <nav aria-label="Main navigation">
+            <ul className="flex items-center gap-1 overflow-x-auto sm:justify-end sm:gap-2">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id
 
-              return (
-                <li key={item.id} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(item.id)}
-                    className={`relative rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-4 sm:py-2 ${
-                      isActive
-                        ? 'text-accent'
-                        : 'text-text-secondary hover:text-text-primary'
-                    }`}
-                    aria-current={isActive ? 'true' : undefined}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <span
-                        className="absolute inset-x-2.5 -bottom-[9px] h-0.5 rounded-full bg-accent sm:inset-x-4 sm:-bottom-[13px]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+                return (
+                  <li key={item.id} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className={`relative rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-4 sm:py-2 ${
+                        isActive
+                          ? 'text-accent'
+                          : 'text-text-secondary hover:text-text-primary'
+                      }`}
+                      aria-current={isActive ? 'true' : undefined}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <span
+                          className="absolute inset-x-2.5 -bottom-[9px] h-0.5 rounded-full bg-accent sm:inset-x-4 sm:-bottom-[13px]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        )}
       </div>
     </header>
   )

@@ -6,6 +6,7 @@ import { reportPageCrash } from '@/lib/tool-hub'
 
 const Home = lazy(() => import('@/pages/Home'))
 const ContactPage = lazy(() => import('@/pages/ContactPage'))
+const ResumePage = lazy(() => import('@/pages/ResumePage'))
 
 class CrashBoundary extends Component<
   { children: ReactNode },
@@ -62,6 +63,14 @@ function ContactRoute() {
   )
 }
 
+function ResumeRoute() {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <ResumePage />
+    </Suspense>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -75,6 +84,8 @@ export default function App() {
           path="/contact"
           element={<Navigate to="/en/contacto" replace />}
         />
+        <Route path="/resume" element={<Navigate to="/en/resume" replace />} />
+        <Route path="/cv" element={<Navigate to="/es/resume" replace />} />
         <Route
           path="/:lang"
           element={
@@ -88,6 +99,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="web" element={<HomePage />} />
           <Route path="contacto" element={<ContactRoute />} />
+          <Route path="resume" element={<ResumeRoute />} />
         </Route>
         <Route
           path="*"

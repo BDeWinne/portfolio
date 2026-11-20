@@ -2,30 +2,50 @@ import type { Locale } from '@/i18n'
 import type { Experience } from '@/types'
 
 /**
- * Role-focused timeline — no employer names.
+ * Role-focused timeline - no employer names.
  * Keep project demos in Projects; experience describes what you do.
  */
 const byLocale: Record<Locale, Experience[]> = {
   en: [
     {
+      id: 'freelance-web',
+      role: 'Independent Web Developer',
+      period: 'Aug 2026 - Present',
+      description:
+        'Building websites for local businesses: bookings, quote tools and product sites with React, Next.js and TypeScript.',
+      highlights: [
+        'Client sites with online booking and quote flows',
+        'Product-focused UI for local businesses',
+        'End-to-end delivery from design to launch',
+      ],
+      technologies: ['Next.js', 'React', 'TypeScript', 'Git'],
+    },
+    {
       id: 'html5-games',
       role: 'iGaming & HTML5 Game Developer',
-      period: '2024 — Present',
+      period: '2024 - Present',
       description:
-        'Focused on iGaming and casino games: building and shipping HTML5 slots and interactive experiences for web and mobile with PixiJS and TypeScript — game logic, animations and polished UI.',
+        'Focused on iGaming and casino games: HTML5 slots and interactive experiences for web and mobile with PixiJS and TypeScript. Game logic, animations and polished UI.',
       highlights: [
         'End-to-end HTML5 casino / slot game development',
         'Performance, loading and cross-device optimization',
         'Reusable game UI architecture and production support',
       ],
-      technologies: ['PixiJS', 'TypeScript', 'HTML5', 'CSS', 'JavaScript'],
+      technologies: [
+        'PixiJS',
+        'TypeScript',
+        'HTML5',
+        'CSS',
+        'JavaScript',
+        'Figma',
+      ],
     },
     {
       id: 'multiplatform-games',
       role: 'Multiplatform Game Developer',
-      period: '2022 — 2025',
+      period: '2022 - 2025',
       description:
-        'Shipped games across web, mobile and console — gameplay systems, UI and optimization with Unity, PixiJS and Unreal Engine.',
+        'Shipped games across web, mobile and console with Unity, PixiJS and Unreal Engine. Gameplay systems, UI and optimization.',
       highlights: [
         'Web and mobile titles with Unity and PixiJS',
         'Console contributions with Unreal Engine',
@@ -36,9 +56,9 @@ const byLocale: Record<Locale, Experience[]> = {
     {
       id: 'production-unity',
       role: 'Game Producer & Unity Developer',
-      period: '2019 — 2023',
+      period: '2019 - 2023',
       description:
-        'Combined production leadership with hands-on Unity development — planning, delivery and feature implementation for interactive projects.',
+        'Combined production leadership with hands-on Unity development: planning, delivery and feature implementation for interactive projects.',
       highlights: [
         'Led production from planning to release',
         'Gameplay systems and features in Unity / C#',
@@ -49,7 +69,7 @@ const byLocale: Record<Locale, Experience[]> = {
     {
       id: 'web-frontend',
       role: 'Web Developer',
-      period: '2021 — 2022',
+      period: '2021 - 2022',
       description:
         'Built responsive web interfaces and internal tools while completing a degree in game production.',
       highlights: [
@@ -61,24 +81,44 @@ const byLocale: Record<Locale, Experience[]> = {
   ],
   es: [
     {
+      id: 'freelance-web',
+      role: 'Desarrollador web independiente',
+      period: 'Ago 2026 - Actualidad',
+      description:
+        'Sitios para negocios locales: reservas, cotizadores y páginas de producto con React, Next.js y TypeScript.',
+      highlights: [
+        'Sitios con reservas y cotizaciones online',
+        'UI orientada a producto para negocios locales',
+        'Entrega de punta a punta, del diseño al lanzamiento',
+      ],
+      technologies: ['Next.js', 'React', 'TypeScript', 'Git'],
+    },
+    {
       id: 'html5-games',
       role: 'Desarrollador iGaming y juegos HTML5',
-      period: '2024 — Actualidad',
+      period: '2024 - Actualidad',
       description:
-        'Enfocado en iGaming y juegos de casino: desarrollo y publicación de slots HTML5 y experiencias interactivas para web y mobile con PixiJS y TypeScript — lógica de juego, animaciones y UI pulida.',
+        'Enfocado en iGaming y juegos de casino: slots HTML5 y experiencias interactivas para web y mobile con PixiJS y TypeScript. Lógica de juego, animaciones y UI pulida.',
       highlights: [
         'Desarrollo end-to-end de slots / casino HTML5',
         'Optimización de performance, carga y compatibilidad multi-dispositivo',
         'Arquitectura reutilizable de UI de juegos y soporte en producción',
       ],
-      technologies: ['PixiJS', 'TypeScript', 'HTML5', 'CSS', 'JavaScript'],
+      technologies: [
+        'PixiJS',
+        'TypeScript',
+        'HTML5',
+        'CSS',
+        'JavaScript',
+        'Figma',
+      ],
     },
     {
       id: 'multiplatform-games',
       role: 'Desarrollador de juegos multiplataforma',
-      period: '2022 — 2025',
+      period: '2022 - 2025',
       description:
-        'Publiqué juegos en web, mobile y consola — sistemas de gameplay, UI y optimización con Unity, PixiJS y Unreal Engine.',
+        'Publiqué juegos en web, mobile y consola con Unity, PixiJS y Unreal Engine. Sistemas de gameplay, UI y optimización.',
       highlights: [
         'Títulos web y mobile con Unity y PixiJS',
         'Aportes en consolas con Unreal Engine',
@@ -89,9 +129,9 @@ const byLocale: Record<Locale, Experience[]> = {
     {
       id: 'production-unity',
       role: 'Productor de juegos y desarrollador Unity',
-      period: '2019 — 2023',
+      period: '2019 - 2023',
       description:
-        'Combiné liderazgo de producción con desarrollo hands-on en Unity — planificación, entrega e implementación de features para proyectos interactivos.',
+        'Combiné liderazgo de producción con desarrollo hands-on en Unity: planificación, entrega e implementación de features para proyectos interactivos.',
       highlights: [
         'Lideré producción desde la planificación hasta el release',
         'Sistemas de gameplay y features en Unity / C#',
@@ -102,7 +142,7 @@ const byLocale: Record<Locale, Experience[]> = {
     {
       id: 'web-frontend',
       role: 'Desarrollador web',
-      period: '2021 — 2022',
+      period: '2021 - 2022',
       description:
         'Construí interfaces web responsive y herramientas internas mientras terminaba la carrera de producción de videojuegos.',
       highlights: [

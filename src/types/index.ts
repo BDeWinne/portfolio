@@ -20,7 +20,7 @@ export interface Project {
   status: ProjectStatus
   categories: ProjectCategory[]
   year?: number
-  /** Short context badge, e.g. "Full-time work demo" — no employer name */
+  /** Short context badge, e.g. "Full-time work demo" - no employer name */
   context?: string
   featured: boolean
   image?: string

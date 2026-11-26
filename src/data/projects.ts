@@ -3,6 +3,7 @@ import type { Project, ProjectCategory } from '@/types'
 import benderTattooScreenshot from '@/assets/projects/bender-tattoo.jpg'
 import pinkEsteticaScreenshot from '@/assets/projects/pink-estetica.jpg'
 import canavesioEventosScreenshot from '@/assets/projects/canavesio-eventos.jpg'
+import ayeveliaScreenshot from '@/assets/projects/ayevelia.jpg'
 import dotMapMakerScreenshot from '@/assets/projects/dot-map-maker.png'
 import flyingMonkeysScreenshot from '@/assets/projects/88-flying-monkeys.png'
 import diceScreenshot from '@/assets/projects/dice.png'
@@ -82,6 +83,27 @@ const projectBases: ProjectBase[] = [
     image: canavesioEventosScreenshot,
     links: {
       demo: 'https://canavesioeventos.com/',
+    },
+  },
+  {
+    id: 'ayevelia',
+    name: 'Ayevelia',
+    description: {
+      en: 'Product catalog site for a natural cosmetics brand, with categories, kits and combo promotions.',
+      es: 'Catálogo de productos para una marca de cosmética natural, con categorías, kits y combos.',
+    },
+    stack: ['Next.js', 'TypeScript', 'React'],
+    status: 'shipped',
+    categories: ['web'],
+    year: 2026,
+    featured: true,
+    context: {
+      en: 'Client web project',
+      es: 'Proyecto web para cliente',
+    },
+    image: ayeveliaScreenshot,
+    links: {
+      demo: 'https://ayevelia.com',
     },
   },
   {

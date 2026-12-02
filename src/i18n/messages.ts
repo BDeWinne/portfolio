@@ -84,9 +84,9 @@ export type Messages = {
 
 const en: Messages = {
   meta: {
-    title: 'Brian De Winne | Frontend Game Developer - PixiJS & TypeScript',
+    title: 'Brian De Winne | iGaming Developer - PixiJS & TypeScript',
     description:
-      'Brian De Winne - Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
+      'Brian De Winne - iGaming developer building HTML5 games with PixiJS and TypeScript, from game logic to performance.',
   },
   skipToContent: 'Skip to main content',
   nav: {
@@ -120,7 +120,7 @@ const en: Messages = {
   about: {
     title: 'About Me',
     subtitle:
-      'Game & frontend developer from Argentina - versatile with PixiJS, TypeScript and interactive web experiences.',
+      'iGaming developer from Argentina - PixiJS, TypeScript and real-time HTML5 games.',
     education: 'Education',
     certifications: 'Certifications',
   },
@@ -153,7 +153,7 @@ const en: Messages = {
     title: 'Contact',
     subtitle: "Have a project in mind? Let's talk.",
     intro: (location) =>
-      `Based in ${location}, available for freelance and full-time work - interactive games, PixiJS projects, game UI, frontend engineering and more. iGaming is my forte, but I adapt to any project that needs a versatile developer.`,
+      `Based in ${location}, open to full-time and contract work on iGaming and HTML5 games.`,
     formAria: 'Contact form',
     name: 'Name',
     namePlaceholder: 'Your name',
@@ -176,9 +176,9 @@ const en: Messages = {
 const es: Messages = {
   meta: {
     title:
-      'Brian De Winne | Desarrollador Frontend de Juegos - PixiJS y TypeScript',
+      'Brian De Winne | Desarrollador iGaming - PixiJS y TypeScript',
     description:
-      'Brian De Winne - Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
+      'Brian De Winne - Desarrollador iGaming que construye juegos HTML5 con PixiJS y TypeScript, desde la lógica de juego hasta el rendimiento.',
   },
   skipToContent: 'Saltar al contenido principal',
   nav: {
@@ -212,7 +212,7 @@ const es: Messages = {
   about: {
     title: 'Sobre mí',
     subtitle:
-      'Desarrollador de juegos y frontend de Argentina - versátil con PixiJS, TypeScript y experiencias web interactivas.',
+      'Desarrollador iGaming de Argentina - PixiJS, TypeScript y juegos HTML5 en tiempo real.',
     education: 'Educación',
     certifications: 'Certificaciones',
   },
@@ -245,7 +245,7 @@ const es: Messages = {
     title: 'Contacto',
     subtitle: '¿Tenés un proyecto en mente? Hablemos.',
     intro: (location) =>
-      `Basado en ${location}, disponible para freelance y full-time - juegos interactivos, proyectos PixiJS, UI de juegos, frontend y más. El iGaming es mi fuerte, pero me adapto a cualquier proyecto que necesite un desarrollador versátil.`,
+      `Basado en ${location}, abierto a full-time y contratos en iGaming y juegos HTML5.`,
     formAria: 'Formulario de contacto',
     name: 'Nombre',
     namePlaceholder: 'Tu nombre',

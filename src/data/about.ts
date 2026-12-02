@@ -3,9 +3,9 @@ import type { Locale } from '@/i18n'
 const byLocale = {
   en: {
     paragraphs: [
-      "I'm Brian De Winne, a game and frontend developer from Argentina. My core stack is PixiJS, TypeScript, HTML and CSS for interactive experiences on web and mobile.",
-      "iGaming is where I've gone deepest: slots, game logic, animations and UI at production scale. The same skills apply to games, tools, dashboards or custom web apps.",
-      "I've also shipped work with Unity, C# and Unreal across web, mobile and console. Licensed in Game Production. I adapt to what the project needs, including backend when required. Open to freelance and full-time work.",
+      "I'm Brian De Winne, an iGaming developer from Argentina. I build HTML5 games with PixiJS and TypeScript, and I work with them every day.",
+      "iGaming is where I've gone deepest: slots, game logic, animations, game economies and monetization at production scale. I also work on the server side with Node.js, C# and WebSockets, and I profile and optimize performance across devices.",
+      "I set up and run the databases and production servers behind my web projects. Licensed in Game Production, with Unity and C# experience on top. Open to full-time and contract work.",
     ],
     education: {
       school: 'Universidad Nacional de Rafaela',
@@ -20,9 +20,9 @@ const byLocale = {
   },
   es: {
     paragraphs: [
-      'Soy Brian De Winne, desarrollador de juegos y frontend de Argentina. Mi stack principal es PixiJS, TypeScript, HTML y CSS para experiencias interactivas en web y mobile.',
-      'El iGaming es donde más profundicé: slots, lógica de juego, animaciones y UI a escala de producción. Las mismas skills aplican a juegos, herramientas, dashboards o apps web a medida.',
-      'También publiqué trabajo con Unity, C# y Unreal en web, mobile y consola. Licenciado en Producción de Videojuegos. Me adapto a lo que el proyecto necesite, incluyendo backend cuando hace falta. Abierto a freelance y full-time.',
+      'Soy Brian De Winne, desarrollador iGaming de Argentina. Armo juegos HTML5 con PixiJS y TypeScript, y los uso a diario.',
+      'El iGaming es donde más profundicé: slots, lógica de juego, animaciones, economías de juego y monetización a escala de producción. También trabajo del lado del servidor con Node.js, C# y WebSockets, y hago profiling y optimización de performance en distintos dispositivos.',
+      'Armo y mantengo las bases de datos y los servidores de producción de mis proyectos web. Licenciado en Producción de Videojuegos, con experiencia en Unity y C#. Abierto a full-time y contratos.',
     ],
     education: {
       school: 'Universidad Nacional de Rafaela',

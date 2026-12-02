@@ -10,98 +10,96 @@ const shared = {
 const byLocaleAndFocus = {
   games: {
     en: {
-      title: 'Frontend Game Developer',
-      role: 'Frontend Game Developer',
+      title: 'iGaming Developer',
+      role: 'iGaming Developer',
       tagline:
-        'I build games and interactive interfaces with PixiJS, TypeScript and React. Most of my recent work is in iGaming.',
+        'I build HTML5 iGaming products with PixiJS and TypeScript, from game logic to performance on every device.',
       specializations: [
-        'TypeScript',
         'PixiJS',
-        'React',
-        'HTML5',
-        'Unity',
-        'Interactive UI',
+        'TypeScript',
+        'HTML5 / WebGL',
+        'Node.js',
+        'C#',
+        'WebSockets',
       ],
       meta: {
-        title:
-          'Brian De Winne | Frontend Game Developer - PixiJS & TypeScript',
+        title: 'Brian De Winne | iGaming Developer - PixiJS & TypeScript',
         description:
-          'Brian De Winne - Game and frontend developer specializing in PixiJS, TypeScript and HTML5. Deep iGaming experience, open to interactive projects across any industry.',
+          'Brian De Winne - iGaming developer building HTML5 games with PixiJS and TypeScript, from game logic to performance.',
       },
       aboutSubtitle: 'A bit about me and how I work.',
       projectsSubtitle: 'Selected games and tools.',
       experienceSubtitle: 'Roles and projects over the years.',
       contactSubtitle: 'If you want to work together, write me.',
       contactIntro: (location: string) =>
-        `Based in ${location}. Open to freelance and full-time work on games, PixiJS projects and frontend.`,
+        `Based in ${location}. Open to full-time and contract work on iGaming and HTML5 games.`,
       highlights: [
         {
           label: 'iGaming Expertise',
           description:
-            'Production experience in HTML5 casino games',
+            'HTML5 casino games, game economies and monetization systems',
         },
         {
-          label: 'PixiJS & Web Games',
+          label: 'PixiJS & HTML5',
           description:
-            '2D rendering, animations, game logic and UI for any web project',
+            'Games built day to day with PixiJS and TypeScript',
         },
         {
-          label: 'Versatile Stack',
+          label: 'Server Side',
           description:
-            'TypeScript, React, Unity and C# for games, tools or interactive apps',
+            'Node.js, C# and WebSockets, plus the databases and servers behind my projects',
         },
         {
-          label: 'Full Pipeline',
+          label: 'Performance',
           description:
-            'From architecture and polish to performance optimization',
+            'Profiling and optimizing across devices',
         },
       ],
     },
     es: {
-      title: 'Desarrollador Frontend de Juegos',
-      role: 'Desarrollador Frontend de Juegos',
+      title: 'Desarrollador iGaming',
+      role: 'Desarrollador iGaming',
       tagline:
-        'Hago juegos e interfaces interactivas con PixiJS, TypeScript y React. Últimamente trabajo mucho en iGaming.',
+        'Desarrollo productos de iGaming en HTML5 con PixiJS y TypeScript, desde la lógica de juego hasta el rendimiento en cualquier dispositivo.',
       specializations: [
-        'TypeScript',
         'PixiJS',
-        'React',
-        'HTML5',
-        'Unity',
-        'Interactive UI',
+        'TypeScript',
+        'HTML5 / WebGL',
+        'Node.js',
+        'C#',
+        'WebSockets',
       ],
       meta: {
-        title:
-          'Brian De Winne | Desarrollador Frontend de Juegos - PixiJS y TypeScript',
+        title: 'Brian De Winne | Desarrollador iGaming - PixiJS y TypeScript',
         description:
-          'Brian De Winne - Desarrollador de juegos y frontend especializado en PixiJS, TypeScript y HTML5. Experiencia profunda en iGaming, abierto a proyectos interactivos en cualquier industria.',
+          'Brian De Winne - Desarrollador iGaming que construye juegos HTML5 con PixiJS y TypeScript, desde la lógica de juego hasta el rendimiento.',
       },
       aboutSubtitle: 'Un poco sobre mí y cómo trabajo.',
       projectsSubtitle: 'Algunos juegos y herramientas.',
       experienceSubtitle: 'Roles y proyectos a lo largo de los años.',
       contactSubtitle: 'Si querés laburar juntos, escribime.',
       contactIntro: (location: string) =>
-        `Vivo en ${location}. Abierto a freelance y full-time en juegos, proyectos PixiJS y frontend.`,
+        `Vivo en ${location}. Abierto a full-time y contratos en iGaming y juegos HTML5.`,
       highlights: [
         {
           label: 'Expertise en iGaming',
           description:
-            'Experiencia en producción de juegos de casino HTML5',
+            'Juegos de casino HTML5, economías de juego y sistemas de monetización',
         },
         {
-          label: 'PixiJS y juegos web',
+          label: 'PixiJS y HTML5',
           description:
-            'Render 2D, animaciones, lógica de juego y UI para cualquier proyecto web',
+            'Juegos hechos a diario con PixiJS y TypeScript',
         },
         {
-          label: 'Stack versátil',
+          label: 'Lado servidor',
           description:
-            'TypeScript, React, Unity y C# para juegos, herramientas o apps interactivas',
+            'Node.js, C# y WebSockets, además de las bases de datos y servidores de mis proyectos',
         },
         {
-          label: 'Pipeline completo',
+          label: 'Performance',
           description:
-            'Desde arquitectura y polish hasta optimización de rendimiento',
+            'Profiling y optimización en distintos dispositivos',
         },
       ],
     },
@@ -130,7 +128,7 @@ const byLocaleAndFocus = {
       experienceSubtitle: 'Roles and projects over the years.',
       contactSubtitle: 'If you need a site, write me.',
       contactIntro: (location: string) =>
-        `Based in ${location}. Open to freelance and full-time web work: sites, bookings, quote tools and custom frontend.`,
+        `Based in ${location}. Open to freelance and full-time web work: sites, bookings, quote tools and custom web apps.`,
       highlights: [
         {
           label: 'Product Websites',
@@ -143,7 +141,7 @@ const byLocaleAndFocus = {
             'Reservation flows and estimate tools that reduce friction for clients',
         },
         {
-          label: 'Modern Frontend',
+          label: 'Modern Stack',
           description:
             'React, Next.js and TypeScript for clear, maintainable UI',
         },
@@ -178,7 +176,7 @@ const byLocaleAndFocus = {
       experienceSubtitle: 'Roles y proyectos a lo largo de los años.',
       contactSubtitle: 'Si necesitás un sitio, escribime.',
       contactIntro: (location: string) =>
-        `Vivo en ${location}. Abierto a freelance y full-time web: sitios, reservas, cotizadores y frontend a medida.`,
+        `Vivo en ${location}. Abierto a freelance y full-time web: sitios, reservas, cotizadores y apps web a medida.`,
       highlights: [
         {
           label: 'Sitios de producto',
@@ -191,7 +189,7 @@ const byLocaleAndFocus = {
             'Flujos de reserva y cotizadores que bajan fricción para clientes',
         },
         {
-          label: 'Frontend moderno',
+          label: 'Stack moderno',
           description:
             'React, Next.js y TypeScript para UI clara y mantenible',
         },

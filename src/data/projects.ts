@@ -5,6 +5,7 @@ import pinkEsteticaScreenshot from '@/assets/projects/pink-estetica.jpg'
 import canavesioEventosScreenshot from '@/assets/projects/canavesio-eventos.jpg'
 import ayeveliaScreenshot from '@/assets/projects/ayevelia.jpg'
 import dotMapMakerScreenshot from '@/assets/projects/dot-map-maker.png'
+import casinoTemplateScreenshot from '@/assets/projects/casino-template.jpg'
 import flyingMonkeysScreenshot from '@/assets/projects/88-flying-monkeys.png'
 import diceScreenshot from '@/assets/projects/dice.png'
 import shoppingItScreenshot from '@/assets/projects/shopping-it.png'
@@ -124,11 +125,25 @@ const projectBases: ProjectBase[] = [
     },
   },
   {
+    id: 'casino-template',
+    name: 'Casino Slot Template',
+    description: {
+      en: 'Slot template with a configurable PixiJS client and a Node.js backend. The server runs the RNG, payouts, free spins and jackpots, and keeps a log of every round, on PostgreSQL (Prisma), with a documented API.',
+      es: 'Plantilla de slot con un cliente PixiJS configurable y un backend en Node.js. El servidor calcula el RNG, los premios, los free spins y los jackpots, guarda un registro de cada jugada en PostgreSQL (Prisma) y la API está documentada.',
+    },
+    stack: ['PixiJS', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    status: 'in-development',
+    categories: ['games'],
+    year: 2026,
+    featured: true,
+    image: casinoTemplateScreenshot,
+  },
+  {
     id: '88-flying-monkeys',
     name: '88 Flying Monkeys',
     description: {
-      en: 'HTML5 casino slot. Public demo from full-time iGaming work. One of 50+ games I contributed to: fantasy theme, 5 reels and bonus features.',
-      es: 'Slot de casino HTML5. Demo pública de trabajo full-time en iGaming. Uno de más de 50 juegos en los que aporté: temática fantasy, 5 carretes y features de bonus.',
+      en: 'HTML5 casino slot. Public demo from full-time iGaming work. One of 200+ games I contributed to: fantasy theme, 5 reels and bonus features.',
+      es: 'Slot de casino HTML5. Demo pública de trabajo full-time en iGaming. Uno de más de 200 juegos en los que aporté: temática fantasy, 5 carretes y features de bonus.',
     },
     stack: ['PixiJS', 'TypeScript', 'HTML5'],
     status: 'shipped',

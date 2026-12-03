@@ -99,7 +99,7 @@ const byLocaleAndFocus = {
         {
           label: 'Performance',
           description:
-            'Profiling y optimización en distintos dispositivos',
+            'Medición y optimización del rendimiento en distintos dispositivos',
         },
       ],
     },
@@ -196,7 +196,7 @@ const byLocaleAndFocus = {
         {
           label: 'Craft interactivo',
           description:
-            'Años en juegos aportan motion, polish y performance en la web',
+            'Años en juegos se notan en el movimiento, el pulido y el rendimiento de la web',
         },
       ],
     },

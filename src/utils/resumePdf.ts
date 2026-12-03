@@ -76,6 +76,23 @@ function wrapText(
   return y
 }
 
+/** Clickable text in accent color with an underline, so it reads as a link in print. */
+function drawUnderlinedLink(
+  doc: jsPDF,
+  text: string,
+  x: number,
+  y: number,
+  url: string,
+) {
+  const width = doc.getTextWidth(text)
+  doc.setTextColor(...COLORS.accent)
+  doc.textWithLink(text, x, y, { url })
+  doc.setDrawColor(...COLORS.accent)
+  doc.setLineWidth(0.4)
+  doc.line(x, y + 1.6, x + width, y + 1.6)
+  return width
+}
+
 function drawAccentRule(doc: jsPDF, x: number, y: number, width: number) {
   doc.setDrawColor(...COLORS.accent)
   doc.setLineWidth(1.5)
@@ -301,7 +318,7 @@ export async function downloadResumePdf(locale: Locale) {
   // Experience
   y = sectionTitle(resume.sections.experience, contentX, y, contentWidth)
   for (const item of resume.experience) {
-    y = ensureSpace(78, y)
+    y = ensureSpace(52, y)
 
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(11)
@@ -319,37 +336,127 @@ export async function downloadResumePdf(locale: Locale) {
     doc.text(item.company, contentX, y)
     y += 13
 
+    const jobText =
+      'brief' in item && item.brief ? item.brief : item.description
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(9)
     doc.setTextColor(...COLORS.muted)
-    y = wrapText(doc, item.description, contentX, y, contentWidth, 12)
+    y = wrapText(doc, jobText, contentX, y, contentWidth, 11)
 
-    if (item.technologies.length > 0) {
-      y += 6
-      doc.setFontSize(7.5)
-      let techX = contentX
-      let techY = y
-      for (const tech of item.technologies) {
-        const textW = doc.getTextWidth(tech)
-        const chipW = textW + 10
-        if (techX + chipW > contentX + contentWidth) {
-          techX = contentX
-          techY += 16
-        }
-        doc.setFillColor(244, 244, 245)
-        doc.roundedRect(techX, techY - 9, chipW, 13, 2.5, 2.5, 'F')
-        doc.setTextColor(...COLORS.muted)
-        doc.text(tech, techX + 5, techY)
-        techX += chipW + 4
+    if (item.work.length > 0) {
+      if (item.sampleHint) {
+        y += 2
+        doc.setFont('helvetica', 'italic')
+        doc.setFontSize(8)
+        doc.setTextColor(...COLORS.soft)
+        y = wrapText(doc, item.sampleHint, contentX, y, contentWidth, 10)
       }
-      y = techY + 8
+
+      y += 3
+      y = ensureSpace(24, y)
+      doc.setFont('helvetica', 'bold')
+      doc.setFontSize(7.5)
+      doc.setTextColor(...COLORS.soft)
+      doc.text(resume.samplesLabel.toUpperCase(), contentX, y)
+      y += 11
+
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(8.5)
+      const separator = '  |  '
+      const separatorW = doc.getTextWidth(separator)
+      let linkX = contentX
+      for (const [index, work] of item.work.entries()) {
+        const labelW = doc.getTextWidth(work.label)
+        if (linkX > contentX && linkX + labelW > contentX + contentWidth) {
+          y += 12
+          y = ensureSpace(12, y)
+          linkX = contentX
+        }
+        drawUnderlinedLink(doc, work.label, linkX, y, work.href)
+        linkX += labelW
+        if (index < item.work.length - 1) {
+          doc.setTextColor(...COLORS.soft)
+          doc.text(separator, linkX, y)
+          linkX += separatorW
+        }
+      }
+      y += 12
     }
 
-    y += 10
+    if (item.technologies.length > 0) {
+      y += 1
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(8)
+      doc.setTextColor(...COLORS.soft)
+      y = wrapText(
+        doc,
+        item.technologies.join('  ·  '),
+        contentX,
+        y,
+        contentWidth,
+        10,
+      )
+    }
+
+    y += 8
     doc.setDrawColor(...COLORS.line)
     doc.setLineWidth(0.6)
     doc.line(contentX, y, contentX + contentWidth, y)
-    y += 14
+    y += 12
+  }
+
+  // Personal projects
+  y = ensureSpace(48, y)
+  y = sectionTitle(resume.sections.projects, contentX, y, contentWidth)
+  for (const project of resume.personalProjects) {
+    y = ensureSpace(36, y)
+
+    const projectHref = 'demo' in project && project.demo ? project.demo : ''
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(10)
+    let nameW: number
+    if (projectHref) {
+      nameW = drawUnderlinedLink(doc, project.name, contentX, y, projectHref)
+    } else {
+      doc.setTextColor(...COLORS.ink)
+      doc.text(project.name, contentX, y)
+      nameW = doc.getTextWidth(project.name)
+    }
+    if (project.status) {
+      doc.setFont('helvetica', 'italic')
+      doc.setFontSize(8)
+      doc.setTextColor(...COLORS.soft)
+      doc.text(project.status, contentX + nameW + 8, y)
+    }
+    if (projectHref) {
+      doc.setFont('helvetica', 'normal')
+      doc.setFontSize(8)
+      doc.setTextColor(...COLORS.soft)
+      doc.text(`${resume.sections.demo}: ${projectHref.replace(/^https?:\/\//, '')}`, contentX, y + 10)
+      y += 10
+    }
+    y += 12
+
+    const projectText =
+      'brief' in project && project.brief ? project.brief : project.description
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(9)
+    doc.setTextColor(...COLORS.muted)
+    y = wrapText(doc, projectText, contentX, y, contentWidth, 11)
+
+    y += 1
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(8)
+    doc.setTextColor(...COLORS.soft)
+    y = wrapText(
+      doc,
+      project.technologies.join('  ·  '),
+      contentX,
+      y,
+      contentWidth,
+      10,
+    )
+    y += 8
   }
 
   // Education

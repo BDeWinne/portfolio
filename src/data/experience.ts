@@ -104,8 +104,8 @@ const byLocale: Record<Locale, Experience[]> = {
       highlights: [
         'Desarrollo end-to-end de slots / casino HTML5',
         'Funciones en tiempo real con WebSockets',
-        'Economías de juego y sistemas de monetización',
-        'Profiling y optimización en distintos dispositivos',
+        'Economía y monetización de los juegos',
+        'Medición y optimización del rendimiento en distintos dispositivos',
       ],
       technologies: [
         'PixiJS',

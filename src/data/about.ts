@@ -21,7 +21,7 @@ const byLocale = {
   es: {
     paragraphs: [
       'Soy Brian De Winne, desarrollador iGaming de Argentina. Armo juegos HTML5 con PixiJS y TypeScript, y los uso a diario.',
-      'El iGaming es donde más profundicé: slots, lógica de juego, animaciones, economías de juego y monetización a escala de producción. También trabajo del lado del servidor con Node.js, C# y WebSockets, y hago profiling y optimización de performance en distintos dispositivos.',
+      'El iGaming es donde más profundicé: slots, lógica de juego, animaciones, la economía de los juegos y la monetización, en producción. También trabajo del lado del servidor con Node.js, C# y WebSockets, y mido y optimizo el rendimiento en distintos dispositivos.',
       'Armo y mantengo las bases de datos y los servidores de producción de mis proyectos web. Licenciado en Producción de Videojuegos, con experiencia en Unity y C#. Abierto a full-time y contratos.',
     ],
     education: {

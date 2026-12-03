@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Download, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
+import { ChevronDown, Download, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import profilePhoto from '@/assets/profile.png'
 import { getResumeContent } from '@/data/resume'
 import { useLocale } from '@/i18n'
@@ -268,6 +268,59 @@ export default function Resume() {
                     <p className="mt-3 text-sm leading-relaxed text-text-secondary">
                       {item.description}
                     </p>
+                    {item.work.length > 0 && (
+                      <details className="mt-4">
+                        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-text-primary [&::-webkit-details-marker]:hidden">
+                          <ChevronDown className="resume-chevron size-4 shrink-0 text-accent" />
+                          {item.sampleLabel}
+                        </summary>
+                        {item.sampleHint && (
+                          <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+                            {item.sampleHint}
+                          </p>
+                        )}
+                        <ul
+                          className={
+                            item.work.some((work) => work.image)
+                              ? 'mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2'
+                              : 'mt-3 flex flex-col gap-1.5'
+                          }
+                        >
+                          {item.work.map((work) => (
+                            <li key={work.href}>
+                              <a
+                                href={work.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className={
+                                  work.image
+                                    ? 'block overflow-hidden rounded-xl border border-white/10 bg-background'
+                                    : 'inline-flex items-center gap-1.5 text-sm text-accent hover:underline'
+                                }
+                              >
+                                {work.image && (
+                                  <img
+                                    src={work.image}
+                                    alt=""
+                                    className="aspect-video w-full object-cover object-top"
+                                  />
+                                )}
+                                <span
+                                  className={
+                                    work.image
+                                      ? 'flex items-center gap-1.5 px-3 py-2 text-sm text-accent'
+                                      : 'inline-flex items-center gap-1.5'
+                                  }
+                                >
+                                  {work.label}
+                                  <ExternalLink className="size-3.5" aria-hidden />
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
                     {item.technologies.length > 0 && (
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {item.technologies.map((tech) => (
@@ -282,6 +335,51 @@ export default function Resume() {
                   </li>
                 ))}
               </ol>
+            </section>
+
+            <section className="rounded-2xl border border-white/5 bg-surface p-6 md:p-8">
+              <h2 className="mb-6 text-sm font-semibold tracking-wide text-accent uppercase">
+                {resume.sections.projects}
+              </h2>
+              <ul className="space-y-6">
+                {resume.personalProjects.map((project) => (
+                  <li key={project.id} className="border-l border-white/10 pl-5">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="text-base font-semibold text-text-primary">
+                        {project.name}
+                      </h3>
+                      {project.status && (
+                        <span className="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-2 py-0.5 text-xs text-yellow-400">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                      {project.description}
+                    </p>
+                    {'demo' in project && project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+                      >
+                        {resume.sections.demo}
+                        <ExternalLink className="size-3.5" aria-hidden />
+                      </a>
+                    )}
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <li key={tech}>
+                          <span className="inline-block rounded-full border border-white/10 bg-background px-2.5 py-0.5 text-xs text-text-secondary">
+                            {tech}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             <section className="rounded-2xl border border-white/5 bg-surface p-6 md:p-8">
